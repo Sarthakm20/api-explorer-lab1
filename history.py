@@ -21,6 +21,7 @@ def load_history(path):
 
 
 def save_history(path, messages):
-    """Save the full conversation to disk, creating the folder if needed."""
+
+    CONVERSATION_DIR.mkdir(exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(messages, f, indent=2)
